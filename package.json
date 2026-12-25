@@ -1,0 +1,101 @@
+{
+  "name": "anh-net",
+  "productName": "Anh Net",
+  "version": "1.0.0",
+  "description": "Xoa watermark va phong to anh hang loat, chay offline",
+  "author": "Anh Net <noreply@example.com>",
+  "homepage": "https://example.com",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "win": "electron-builder --win --x64",
+    "linux": "electron-builder --linux --x64",
+    "setup": "node build/setup.cjs"
+  },
+  "dependencies": {
+    "onnxruntime-node": "1.31.1",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.anhnet.desktop",
+    "npmRebuild": false,
+    "artifactName": "AnhNet-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**",
+      "package.json",
+      "!**/onnxruntime-node/bin/napi-v6/darwin/**",
+      "!**/onnxruntime-node/bin/napi-v6/*/arm64/**",
+      "!**/libonnxruntime_providers_{cuda,tensorrt}.so",
+      "!**/@img/*{wasm32,linuxmusl,darwin,arm64}*/**"
+    ],
+    "extraResources": [
+      {
+        "from": "models",
+        "to": "models",
+        "filter": [
+          "*.onnx"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "icon": "build/icon.png",
+      "files": [
+        "src/**",
+        "package.json",
+        "!**/onnxruntime-node/bin/napi-v6/linux/**",
+        "!**/@img/*linux*/**"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Anh Net"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icon.png",
+      "category": "Graphics",
+      "files": [
+        "src/**",
+        "package.json",
+        "!**/onnxruntime-node/bin/napi-v6/win32/**",
+        "!**/@img/*win32*/**"
+      ],
+      "extraResources": [
+        {
+          "from": "runtime",
+          "to": "runtime"
+        }
+      ],
+      "syncDesktopName": true,
+      "maintainer": "Anh Net <noreply@example.com>"
+    },
+    "asar": false,
+    "compression": "store",
+    "toolsets": {
+      "appimage": "1.0.3"
+    },
+    "deb": {
+      "compression": "gz"
+    }
+  },
+  "desktopName": "anh-net.desktop"
+}

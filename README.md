@@ -1,0 +1,55 @@
+# Ảnh Nét
+
+Xóa watermark và phóng to ảnh hàng loạt trên Windows và Linux. Ảnh được xử lý ngay trên máy, không cần mạng.
+
+## Cách dùng
+
+1. Kéo thả ảnh hoặc thư mục vào cửa sổ.
+2. Bấm **Đánh dấu vùng cần xóa**, kéo khung hoặc tô cọ phủ kín watermark.
+3. Bấm **Áp dụng cho tất cả ảnh** nếu watermark nằm cùng chỗ trên cả loạt.
+4. Chọn 2× hoặc 4×, rồi bấm **Bắt đầu**. Bấm vào ảnh đã xong để so sánh trước và sau.
+
+Kết quả nằm trong thư mục `Da-xu-ly` cạnh ảnh gốc, hoặc thư mục bạn chọn. Ảnh gốc không bị thay đổi.
+
+Chỉ dùng tính năng xóa watermark với ảnh của bạn hoặc ảnh bạn được phép chỉnh sửa.
+
+## Chạy từ mã nguồn
+
+Cần Node.js 22 trở lên.
+
+```bash
+npm install
+npm run setup     # tải model AI, khoảng 300 MB, có kiểm tra SHA-256
+npm start
+npm test
+```
+
+## Đóng gói
+
+```bash
+npm run linux     # .deb và AppImage
+npm run win       # bộ cài và ZIP
+```
+
+Kết quả nằm trong `dist/`. Nếu AppImage báo lỗi FUSE, dùng `.deb` hoặc chạy với `--appimage-extract-and-run`.
+Khi đóng gói bản Windows trên Linux, cần có Wine và gói `@img/sharp-win32-x64`
+(cùng phiên bản với `sharp`) trong `node_modules/@img`. Mỗi bản nên đóng gói riêng trên đúng hệ điều hành nếu có thể.
+
+## Cấu trúc
+
+| File | Vai trò |
+| --- | --- |
+| `src/core.cjs` | Xóa watermark, phóng to, đọc và ghi ảnh |
+| `src/engine.cjs` | Tiến trình riêng chạy `core.cjs` |
+| `src/main.cjs` | Cửa sổ, hộp thoại, quản lý tiến trình, chọn CPU hoặc GPU |
+| `src/ui/` | Giao diện |
+| `build/setup.cjs` | Tải model và runtime Node cho Linux |
+
+Trên Linux, `engine.cjs` chạy bằng bản Node riêng trong `runtime/` vì sharp bị sập khi chạy trong Electron.
+
+## Model
+
+| Model | Nguồn gốc | Giấy phép |
+| --- | --- | --- |
+| LaMa | [advimman/lama](https://github.com/advimman/lama), bản ONNX của [Carve](https://huggingface.co/Carve/LaMa-ONNX) | Apache-2.0 |
+| Real-ESRGAN | [xinntao/Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | BSD-3-Clause |
