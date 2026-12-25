@@ -1,0 +1,65 @@
+name: Build
+# Push a tag such as v1.0.1 to build, test and publish a release. "Run workflow" builds and tests only.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - if: github.ref_type == 'tag'
+        run: gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "Ảnh Nét $GITHUB_REF_NAME" --generate-notes
+  build:
+    needs: draft
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, script: win }
+          - { os: ubuntu-latest, script: linux }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/cache@v6
+        with:
+          path: |
+            models
+            runtime
+          key: assets-${{ runner.os }}-${{ hashFiles('build/setup.cjs') }}
+      - run: npm ci
+      - run: npm run setup
+      - run: npm test
+      - run: npm run ${{ matrix.script }} -- --publish never
+      - name: Run the packaged app (Windows)
+        if: runner.os == 'Windows'
+        run: node test/smoke.cjs "dist/win-unpacked/Anh Net.exe"
+      - name: Install the .deb and run the app (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb ./dist/*.deb
+          xvfb-run -a node test/smoke.cjs "/opt/Anh Net/anh-net"
+      - run: ls -l dist
+      - name: Upload to the release
+        if: github.ref_type == 'tag'
+        run: |
+          shopt -s nullglob
+          gh release upload "$GITHUB_REF_NAME" dist/*.exe dist/*.zip dist/*.deb dist/*.AppImage --clobber
+  publish:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release edit "$GITHUB_REF_NAME" --draft=false --latest

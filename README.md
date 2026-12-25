@@ -53,3 +53,13 @@ Trên Linux, `engine.cjs` chạy bằng bản Node riêng trong `runtime/` vì s
 | --- | --- | --- |
 | LaMa | [advimman/lama](https://github.com/advimman/lama), bản ONNX của [Carve](https://huggingface.co/Carve/LaMa-ONNX) | Apache-2.0 |
 | Real-ESRGAN | [xinntao/Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | BSD-3-Clause |
+
+## Phát hành
+
+Tăng `version` trong `package.json`, commit, rồi đẩy tag:
+
+```bash
+git tag v1.0.1 && git push origin v1.0.1
+```
+
+GitHub Actions sẽ test, đóng gói, mở thử app trên Windows và Linux, rồi đưa file cài đặt lên trang Releases.
