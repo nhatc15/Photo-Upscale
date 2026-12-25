@@ -2,6 +2,21 @@
 
 Xóa watermark và phóng to ảnh hàng loạt trên Windows và Linux. Ảnh được xử lý ngay trên máy, không cần mạng.
 
+## Tải về
+
+Bản mới nhất: [trang Releases](https://github.com/nhatc15/anh-net/releases/latest). Repo đang private nên cần đăng nhập GitHub bằng tài khoản có quyền xem.
+
+| Hệ điều hành | Bản 1.0.0 | Dung lượng |
+| --- | --- | --- |
+| Windows (nên dùng) | [Bộ cài .exe](https://github.com/nhatc15/anh-net/releases/download/v1.0.0/AnhNet-1.0.0-win-x64.exe) | 422 MB |
+| Windows, không cần cài | [File .zip](https://github.com/nhatc15/anh-net/releases/download/v1.0.0/AnhNet-1.0.0-win-x64.zip) | 764 MB |
+| Ubuntu, Debian (nên dùng) | [Gói .deb](https://github.com/nhatc15/anh-net/releases/download/v1.0.0/AnhNet-1.0.0-linux-amd64.deb) | 468 MB |
+| Linux khác | [AppImage](https://github.com/nhatc15/anh-net/releases/download/v1.0.0/AnhNet-1.0.0-linux-x86_64.AppImage) | 473 MB |
+
+- **Windows:** app chưa có chữ ký số. Nếu SmartScreen cảnh báo, bấm **More info → Run anyway**.
+- **Ubuntu, Debian:** cài bằng `sudo apt install ./AnhNet-1.0.0-linux-amd64.deb`.
+- **AppImage:** cấp quyền chạy bằng `chmod +x`. Nếu báo lỗi FUSE, chạy với `--appimage-extract-and-run`.
+
 ## Cách dùng
 
 1. Kéo thả ảnh hoặc thư mục vào cửa sổ.
@@ -56,7 +71,7 @@ Trên Linux, `engine.cjs` chạy bằng bản Node riêng trong `runtime/` vì s
 
 ## Phát hành
 
-Tăng `version` trong `package.json`, commit, rồi đẩy tag:
+Tăng `version` trong `package.json`, sửa link ở mục Tải về, commit, rồi đẩy tag:
 
 ```bash
 git tag -a v1.0.1 -m "1.0.1" && git push origin v1.0.1
