@@ -59,7 +59,7 @@ Trên Linux, `engine.cjs` chạy bằng bản Node riêng trong `runtime/` vì s
 Tăng `version` trong `package.json`, commit, rồi đẩy tag:
 
 ```bash
-git tag v1.0.1 && git push origin v1.0.1
+git tag -a v1.0.1 -m "1.0.1" && git push origin v1.0.1
 ```
 
 GitHub Actions sẽ test, đóng gói, mở thử app trên Windows và Linux, rồi đưa file cài đặt lên trang Releases.
